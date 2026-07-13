@@ -1,0 +1,21 @@
+{
+  "name": "epub-audiobook-reader",
+  "version": "0.1.0",
+  "description": "A desktop app that reads EPUB books aloud with free, natural neural text-to-speech.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^41.7.1"
+  },
+  "dependencies": {
+    "epubjs": "^0.3.93",
+    "jszip": "^3.10.1",
+    "kokoro-js": "^1.2.1",
+    "msedge-tts": "^2.0.6"
+  }
+}
