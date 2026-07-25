@@ -694,6 +694,7 @@ function bookCard(record) {
 
   card.innerHTML = `
     <button class="remove" title="Remove from library">×</button>
+    <button class="export" title="Export as audiobook (MP3 per chapter)">⤓</button>
     <div class="cover">${coverInner}</div>
     <div class="card-title"></div>
     <div class="card-author muted"></div>
@@ -707,6 +708,12 @@ function bookCard(record) {
     if (confirm(`Remove "${record.title}" from your library?`)) {
       await window.api.library.remove(record.id);
       await loadLibrary();
+    }
+  });
+  card.querySelector(".export").addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (window.AudiobookExport && window.AudiobookExport.openModal) {
+      window.AudiobookExport.openModal(record);
     }
   });
   return card;

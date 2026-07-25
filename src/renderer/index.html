@@ -98,10 +98,38 @@
 
     <div id="drop-overlay" class="hidden">Drop EPUB to open</div>
 
+    <div id="export-modal" class="modal hidden">
+      <div class="modal-box">
+        <h2>Export audiobook</h2>
+        <p class="modal-sub" id="export-book-name">—</p>
+        <p class="hint">
+          One MP3 per chapter, tagged for Audiobookshelf. Uses Edge-TTS (needs
+          internet). Large books take a while...
+        </p>
+        <label class="ctl block"
+          >Voice
+          <select id="export-voice"></select>
+        </label>
+        <div id="export-progress" class="hidden">
+          <div class="progress">
+            <div class="bar-fill" id="export-bar" style="width: 0%"></div>
+          </div>
+          <p class="hint" id="export-status">Preparing…</p>
+        </div>
+        <div class="modal-actions">
+          <button id="export-close" class="ghost">Close</button>
+          <button id="export-start" class="primary">
+            Choose folder &amp; export
+          </button>
+        </div>
+      </div>
+    </div>
+
     <script src="../../node_modules/jszip/dist/jszip.min.js"></script>
     <script src="../../node_modules/epubjs/dist/epub.min.js"></script>
     <script src="lib/segment.js"></script>
     <script src="lib/extract.js"></script>
     <script src="renderer.js"></script>
+    <script src="export.js"></script>
   </body>
 </html>

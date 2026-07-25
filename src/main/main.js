@@ -3,6 +3,7 @@ const fs = require("fs/promises");
 const path = require("path");
 const library = require("./library");
 const tts = require("./tts");
+const exporter = require("./export");
 
 const isDev = process.argv.includes("--dev");
 
@@ -44,6 +45,7 @@ app.whenReady().then(() => {
   library.init();
   library.register();
   tts.register();
+  exporter.register();
   createWindow();
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();

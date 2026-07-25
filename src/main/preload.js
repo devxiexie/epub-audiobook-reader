@@ -15,4 +15,12 @@ contextBridge.exposeInMainWorld("api", {
     voices: (engineId) => ipcRenderer.invoke("tts:voices", engineId),
     synthesize: (req) => ipcRenderer.invoke("tts:synthesize", req),
   },
+  exportBook: {
+    chooseDir: () => ipcRenderer.invoke("export:chooseDir"),
+    online: () => ipcRenderer.invoke("export:online"),
+    prepareDir: (args) => ipcRenderer.invoke("export:prepareDir", args),
+    chapterExists: (args) => ipcRenderer.invoke("export:chapterExists", args),
+    synthChapter: (args) => ipcRenderer.invoke("export:synthChapter", args),
+    writeChapter: (args) => ipcRenderer.invoke("export:writeChapter", args),
+  },
 });

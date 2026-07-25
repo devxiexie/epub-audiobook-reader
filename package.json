@@ -10,12 +10,13 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "electron": "^41.7.1"
+    "electron": "^31.0.0"
   },
   "dependencies": {
     "epubjs": "^0.3.93",
     "jszip": "^3.10.1",
     "kokoro-js": "^1.2.1",
-    "msedge-tts": "^2.0.6"
+    "msedge-tts": "^2.0.6",
+    "node-id3": "^0.2.9"
   }
 }
